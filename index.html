@@ -70,6 +70,7 @@
   <div class="bar" id="bar" style="display:none">
     <input id="q" type="search" placeholder="Search items" oninput="render()">
     <select id="sort" onchange="render()">
+      <option value="rand" selected>Random</option>
       <option value="new">Newest</option>
       <option value="lo">Price: low to high</option>
       <option value="hi">Price: high to low</option>
@@ -81,13 +82,23 @@
 <footer>Replay Collection &middot; all purchases are completed on eBay</footer>
 <script>
 var ITEMS = [];
+var SHUF = []; // shuffled order for the Random sort
 var CI = 0; // current carousel index
+
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
 
 function money(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2); }
 
 function load(cb){
   fetch('./catalog.json').then(function(r){ return r.json(); }).then(function(j){
     ITEMS = (j && j.items) || [];
+    SHUF = shuffle(ITEMS.slice());
     cb();
   }).catch(function(){ cb(); });
 }
@@ -106,7 +117,8 @@ function showGrid(){
 function render(){
   var q = (document.getElementById('q').value || '').toLowerCase().trim();
   var sort = document.getElementById('sort').value;
-  var list = ITEMS.filter(function(x){ return !q || (x.title || '').toLowerCase().indexOf(q) >= 0; });
+  var base = (sort === 'rand') ? SHUF : ITEMS;
+  var list = base.filter(function(x){ return !q || (x.title || '').toLowerCase().indexOf(q) >= 0; });
   if (sort === 'lo') list = list.slice().sort(function(a,b){ return a.price - b.price; });
   if (sort === 'hi') list = list.slice().sort(function(a,b){ return b.price - a.price; });
   var html = '<div class="count">' + list.length + ' item' + (list.length === 1 ? '' : 's') + '</div>';
