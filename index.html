@@ -96,7 +96,7 @@ function shuffle(a){
 function money(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2); }
 
 function load(cb){
-  fetch('./catalog.json').then(function(r){ return r.json(); }).then(function(j){
+  fetch('./catalog.json?v=' + Date.now()).then(function(r){ return r.json(); }).then(function(j){
     ITEMS = (j && j.items) || [];
     SHUF = shuffle(ITEMS.slice());
     cb();
