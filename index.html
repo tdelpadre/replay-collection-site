@@ -119,6 +119,7 @@ function render(){
   var sort = document.getElementById('sort').value;
   var base = (sort === 'rand') ? SHUF : ITEMS;
   var list = base.filter(function(x){ return !q || (x.title || '').toLowerCase().indexOf(q) >= 0; });
+  if (sort === 'new') list = list.slice().sort(function(a,b){ return (b.listed||'').localeCompare(a.listed||''); });
   if (sort === 'lo') list = list.slice().sort(function(a,b){ return a.price - b.price; });
   if (sort === 'hi') list = list.slice().sort(function(a,b){ return b.price - a.price; });
   var html = '<div class="count">' + list.length + ' item' + (list.length === 1 ? '' : 's') + '</div>';
