@@ -158,6 +158,20 @@ function catOf(x){
   return 'Everything else';
 }
 function setCat(c){ CAT = c; render(); }
+function load(cb){
+  fetch('./catalog.json?v=' + Date.now()).then(function(r){ return r.json(); }).then(function(j){
+    ITEMS = (j && j.items) || [];
+    var sel = document.getElementById('cat');
+    if (sel) {
+      sel.innerHTML = '<option value="all">All categories</option>';
+      for (var i = 0; i < CATDEFS.length; i++) sel.innerHTML += '<option value="' + CATDEFS[i][0] + '">' + CATDEFS[i][0] + '</option>';
+      sel.innerHTML += '<option value="Everything else">Everything else</option>';
+      sel.value = CAT;
+    }
+    cb();
+  }).catch(function(){ cb(); });
+}
+
 function route(){
   var h = location.hash || '';
   var m = h.match(/^#\/i\/(.+)$/);
