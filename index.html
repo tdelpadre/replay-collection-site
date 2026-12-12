@@ -50,6 +50,12 @@
   .card .info { padding:10px 12px 12px; }
   .card .t { font-family:Georgia,'Times New Roman',serif; font-size:13.5px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:37px; }
   .card .p { font-size:15px; font-weight:700; margin-top:6px; color:var(--accent); }
+  /* Category chips */
+  .cats { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 14px; scrollbar-width:none; }
+  .cats::-webkit-scrollbar { display:none; }
+  .cats button { flex:none; border:1px solid #d0d0d0; background:#fff; color:var(--ink); font-size:13px; border-radius:3px; padding:7px 12px; cursor:pointer; white-space:nowrap; }
+  .cats button:hover { border-color:var(--accent); color:var(--accent); }
+  .cats button.on { background:var(--bar); border-color:var(--bar); color:#fff; }
   /* Item detail */
   .detail { max-width:520px; margin:0 auto; }
   .back { display:inline-flex; align-items:center; gap:6px; font-size:14px; color:var(--accent); background:none; border:none; padding:4px 0 12px; cursor:pointer; }
@@ -142,6 +148,42 @@ function shuffle(a){
 
 function money(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2); }
 
+var CAT = 'all';
+var CATDEFS = [
+  ['Board games', /board game|card game|trivia|\bpoker\b|\bchess\b|magic the gathering|\bscrabble\b|\buno\b/i],
+  ['Video games', /nintendo|playstation|\bps[1-5]\b|\bxbox\b|\bsega\b|game ?boy|\bwii\b|\bNES\b|\bSNES\b|\bN64\b|\bconsole\b|cartridge|video game/i],
+  ['Jerseys', /jersey|\bsga\b|mitchell ?& ?ness/i],
+  ['Sneakers & shoes', /sneaker|\bshoes?\b|vapormax|yeezy|huarache|cleat|\bboot|sandal|\bcrocs?\b|\bslip-?on/i],
+  ['Hats', /\bhat\b|\bcap\b|59fifty|snapback|beanie hat|visor/i],
+  ['Swimwear', /swim|trunks|boardshort|bikini|wetsuit/i],
+  ['Jackets', /jacket|\bcoat\b|windbreaker|parka|puffer/i],
+  ['Hoodies & sweatshirts', /hoodie|hooded|sweatshirt|crewneck|pullover/i],
+  ['Shirts & tops', /shirt|\btee\b|t-?shirt|polo|button-?up|button front|long sleeve|\btank\b|blouse|henley/i],
+  ['Pants & shorts', /\bpants\b|jeans|denim|\bshorts?\b|jogger|jorts|legging|sweat ?pants|\bskirt\b|\bdress\b|romper|jumpsuit|overalls/i],
+  ['Plush & toys', /plush|stuffed|funko|\bfigure\b|beanie baby|\btoy\b|\bdoll\b|\bty\b|puppet|puzzle|\blego\b/i],
+  ['Movies & music', /\bdvd\b|\bvhs\b|blu-?ray|\bcd\b|vinyl|\bbook\b|\bmagazine\b|\bcomic/i],
+  ['Sports gear', /\bbat\b|glove|helmet|golf|\bmitt\b|\bpuck\b|\bskate/i]
+];
+function catOf(x){
+  var t = (x.title || '') + ' ' + (x.brand || '');
+  for (var i = 0; i < CATDEFS.length; i++) if (CATDEFS[i][1].test(t)) return CATDEFS[i][0];
+  return 'Everything else';
+}
+function setCat(c){ CAT = c; render(); }
+function catsHtml(){
+  var counts = {};
+  for (var i = 0; i < ITEMS.length; i++) { var c = catOf(ITEMS[i]); counts[c] = (counts[c] || 0) + 1; }
+  var names = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; });
+  var other = names.indexOf('Everything else');
+  if (other > -1) { names.splice(other, 1); names.push('Everything else'); }
+  var chips = ['All'].concat(names).map(function(c){
+    var n = (c === 'All') ? ITEMS.length : counts[c];
+    var on = (CAT === c) || (c === 'All' && CAT === 'all');
+    return '<button class="' + (on ? 'on' : '') + '" onclick="setCat(\'' + c + '\')">' + esc(c) + ' (' + n + ')</button>';
+  }).join('');
+  return '<div class="cats">' + chips + '</div>';
+}
+
 function navSel(el){
   var links = document.querySelectorAll('nav a');
   for (var i = 0; i < links.length; i++) links[i].className = (links[i] === el) ? 'on' : '';
@@ -176,10 +218,11 @@ function render(){
   var sort = document.getElementById('sort').value;
   var base = (sort === 'rand') ? SHUF : ITEMS;
   var list = base.filter(function(x){ return !q || (x.title || '').toLowerCase().indexOf(q) >= 0; });
+  if (CAT !== 'all') list = list.filter(function(x){ return catOf(x) === CAT; });
   if (sort === 'new') list = list.slice().sort(function(a,b){ return (b.listed||'').localeCompare(a.listed||''); });
   if (sort === 'lo') list = list.slice().sort(function(a,b){ return a.price - b.price; });
   if (sort === 'hi') list = list.slice().sort(function(a,b){ return b.price - a.price; });
-  var html = '<div class="count">' + list.length + ' item' + (list.length === 1 ? '' : 's') + '</div>';
+  var html = catsHtml() + '<div class="count">' + list.length + ' item' + (list.length === 1 ? '' : 's') + '</div>';
   if (!list.length) {
     html += '<div class="empty">' + (ITEMS.length ? 'No matches. Try another search.' : 'Nothing listed right now. Check back soon.') + '</div>';
   } else {
