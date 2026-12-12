@@ -185,6 +185,8 @@ function showGrid(){
 
 function render(){
   var q = (document.getElementById('q').value || '').toLowerCase().trim();
+  var catSel = document.getElementById('cat');
+  var CAT = (catSel && catSel.value) ? catSel.value : 'all';
   var list = ITEMS.filter(function(x){ return !q || (x.title || '').toLowerCase().indexOf(q) >= 0; });
   if (CAT !== 'all') list = list.filter(function(x){ return catOf(x) === CAT; });
   list = list.slice().sort(function(a,b){ return (b.listed||'').localeCompare(a.listed||''); });
