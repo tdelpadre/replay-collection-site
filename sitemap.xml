@@ -1,22 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://replaycollection.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://replaycollection.com/i/880199664305</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/880199708225</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/880199645320</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/880199650718</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/880199667395</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/880199672669</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/880199664305</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/880199650718</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/880199676386</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/880199701792</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/880199708225</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/178378499644</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/178172662110</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/880054604269</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/880049917014</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/880058957934</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/178436452890</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/178512281240</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://replaycollection.com/i/178394969831</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/178362837349</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/178362818688</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/178505998277</loc><changefreq>daily</changefreq></url>
@@ -692,5 +684,13 @@
   <url><loc>https://replaycollection.com/i/880139058925</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/880139396060</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/880141684194</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/178378499644</loc><changefreq>daily</changefreq></url>
   <url><loc>https://replaycollection.com/i/880141697023</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/178172662110</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/880054604269</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/880049917014</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/880058957934</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/178436452890</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/178512281240</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://replaycollection.com/i/178394969831</loc><changefreq>daily</changefreq></url>
 </urlset>
