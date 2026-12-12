@@ -33,10 +33,11 @@
   .bar input { flex:none; width:340px; max-width:45vw; min-width:150px; border:1px solid #d0d0d0; border-radius:3px; padding:8px 11px; font-size:15px; background:#fff; outline:none; }
   .bar input:focus { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
   .bar select { flex:none; width:auto; max-width:220px; border:1px solid #d0d0d0; border-radius:3px; padding:8px 6px; font-size:14px; background:#fff; }
-  .bar .ebaylogo { display:flex; align-items:center; gap:6px; margin-left:auto; text-decoration:none; }
-  .bar .ebaylogo .pb { font-size:11px; color:var(--sub); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
-  .bar .ebaylogo img { height:36px; width:auto; display:block; }
-  .bar .ebaylogo:hover { opacity:.85; }
+  nav .ebaylogo { display:flex; align-items:center; gap:7px; margin-left:auto; padding:0 16px; text-decoration:none; }
+  nav .ebaylogo .pb { font-size:10.5px; color:#c9c9c9; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+  nav .ebaylogo img { height:24px; width:auto; display:block; }
+  nav .ebaylogo:hover { background:rgba(255,255,255,.08); }
+  nav .ebaylogo:hover img, nav .ebaylogo:hover .pb { opacity:.85; }
   /* Content */
   main { max-width:1160px; margin:0 auto; padding:22px 20px 30px; }
   .count { font-size:13px; color:var(--sub); margin:2px 2px 14px; }
@@ -93,7 +94,6 @@
     </div>
     <nav>
       <a href="#" onclick="location.hash='';navSel(this);return false" class="on" id="nav-home">Home</a>
-      <a href="https://www.ebay.com/str/replaycollection" target="_blank" rel="noopener">eBay Store</a>
     </nav>
     <div class="bar" id="bar" style="display:none">
       <input id="q" type="search" placeholder="Search items" oninput="render()">
