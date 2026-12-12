@@ -89,11 +89,11 @@
 <header>
   <div class="wrap">
     <div class="brandrow">
-      <div class="brand" onclick="location.hash=''" id="brand">Replay Collection</div>
+      <div class="brand" onclick="return goHome()" id="brand">Replay Collection</div>
       <div class="tagline">Secondhand finds &middot; checkout on eBay</div>
     </div>
     <nav>
-      <a href="#" onclick="location.hash='';navSel(this);return false" class="on" id="nav-home">Home</a>
+      <a href="#" onclick="return goHome()" class="on" id="nav-home">Home</a>
       <a class="ebaylogo" href="https://www.ebay.com/str/replaycollection" target="_blank" rel="noopener"><span class="pb">Powered by</span><img src="/ebay-logo.svg?v=a46b66273a71" alt="eBay"></a>
     </nav>
     <div class="bar" id="bar" style="display:none">
@@ -112,7 +112,7 @@
     <div>
       <h4>Shop</h4>
       <p><a href="https://www.ebay.com/str/replaycollection" target="_blank" rel="noopener">eBay Store <img src="/ebay-logo.svg" alt="eBay"></a></p>
-      <p><a href="#" onclick="location.hash='';return false">Browse all items</a></p>
+      <p><a href="#" onclick="return goHome()">Browse all items</a></p>
     </div>
     <div>
       <h4>Buying</h4>
@@ -172,6 +172,13 @@ function load(cb){
   }).catch(function(){ cb(); });
 }
 
+function goHome(){
+  var sel = document.getElementById('cat'); if (sel) sel.value = 'all';
+  var q = document.getElementById('q'); if (q) q.value = '';
+  var n = document.getElementById('nav-home'); if (n) n.className = 'on';
+  if (location.hash) { location.hash = ''; } else { route(); }
+  return false;
+}
 function route(){
   var h = location.hash || '';
   var m = h.match(/^#\/i\/(.+)$/);
@@ -208,14 +215,14 @@ function showItem(id){
   document.getElementById('bar').style.display = 'none';
   var x = null;
   for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].ebay_id === id) { x = ITEMS[i]; break; }
-  if (!x) { document.getElementById('main').innerHTML = '<div class="empty">Item not found. <button class="back" onclick="location.hash=\'\'">&larr; Back to all items</button></div>'; return; }
+  if (!x) { document.getElementById('main').innerHTML = '<div class="empty">Item not found. <button class="back" onclick="goHome()">&larr; Back to all items</button></div>'; return; }
   var ph = (x.photos && x.photos.length) ? x.photos : [];
   CI = 0;
   var meta = [];
   if (x.brand) meta.push(esc(x.brand));
   if (x.size) meta.push('Size ' + esc(x.size));
   if (x.cond) meta.push(esc(x.cond));
-  var html = '<div class="detail"><button class="back" onclick="location.hash=\'\'">&larr; Back to all items</button>';
+  var html = '<div class="detail"><button class="back" onclick="goHome()">&larr; Back to all items</button>';
   if (ph.length) {
     html += '<div class="carousel" id="car">' + ph.map(function(u,i){ return '<img src="' + u + '" class="' + (i===0?'on':'') + '" alt="">'; }).join('') +
       (ph.length > 1 ? '<button class="carrow prev" onclick="step(-1)">&#8249;</button><button class="carrow next" onclick="step(1)">&#8250;</button>' : '') +
