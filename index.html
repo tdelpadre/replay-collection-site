@@ -212,6 +212,7 @@ function render(){
 }
 
 function showItem(id){
+  window.scrollTo(0, 0); /* open the detail at the top so the photo carousel is first */
   document.getElementById('bar').style.display = 'none';
   var x = null;
   for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].ebay_id === id) { x = ITEMS[i]; break; }
