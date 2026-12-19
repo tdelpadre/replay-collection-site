@@ -41,6 +41,10 @@
   /* Content */
   main { max-width:1160px; margin:0 auto; padding:22px 20px 30px; }
   .count { font-size:13px; color:var(--sub); margin:2px 2px 14px; }
+  .pager { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:26px 0 6px; }
+  .pager .pnum { min-width:38px; padding:8px 10px; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:3px; cursor:pointer; font-family:inherit; }
+  .pager .pnum:hover { border-color:var(--accent); color:var(--accent); }
+  .pager .pnum.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:16px; }
   @media (min-width:640px){ .grid{ grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; } }
   .card { background:var(--card); border:1px solid var(--line); border-radius:3px; overflow:hidden; cursor:pointer; transition:box-shadow .15s; }
@@ -190,6 +194,7 @@ function showGrid(){
   render();
 }
 
+var PAGE = 1, LQ = null, LC = null; /* grid pagination */
 function render(){
   var q = (document.getElementById('q').value || '').toLowerCase().trim();
   var catSel = document.getElementById('cat');
@@ -197,19 +202,33 @@ function render(){
   var list = ITEMS.filter(function(x){ return !q || (x.title || '').toLowerCase().indexOf(q) >= 0; });
   if (CAT !== 'all') list = list.filter(function(x){ return catOf(x) === CAT; });
   list = list.slice().sort(function(a,b){ return (b.listed||'').localeCompare(a.listed||''); });
-  var html = '<div class="count">' + list.length + ' item' + (list.length === 1 ? '' : 's') + '</div>';
+  /* Pagination: 50 items per page, numbered buttons at the bottom */
+  var PER = 50, total = list.length, pages = Math.max(1, Math.ceil(total / PER));
+  if ((q || '') !== LQ || CAT !== LC) { PAGE = 1; LQ = (q || ''); LC = CAT; }
+  if (PAGE > pages) PAGE = pages;
+  if (PAGE < 1) PAGE = 1;
+  var shown = list.slice((PAGE - 1) * PER, PAGE * PER);
+  var html = '<div class="count">' + total + ' item' + (total === 1 ? '' : 's') + (pages > 1 ? ' &middot; page ' + PAGE + ' of ' + pages : '') + '</div>';
   if (!list.length) {
     html += '<div class="empty">' + (ITEMS.length ? 'No matches. Try another search.' : 'Nothing listed right now. Check back soon.') + '</div>';
   } else {
-    html += '<div class="grid">' + list.map(function(x){
+    html += '<div class="grid">' + shown.map(function(x){
       var ph = (x.photos && x.photos[0]) || '';
       return '<div class="card" onclick="location.hash=\'#/i/' + encodeURIComponent(x.ebay_id) + '\'">' +
         '<div class="thumb">' + (ph ? '<img loading="lazy" src="' + ph + '" alt="">' : '<div class="noimg">NO PHOTO</div>') + '</div>' +
         '<div class="info"><div class="t">' + esc(x.title) + '</div><div class="p">' + money(x.price) + '</div></div></div>';
     }).join('') + '</div>';
   }
+  if (pages > 1) {
+    var pg = '<div class="pager">';
+    for (var i = 1; i <= pages; i++) pg += '<button class="pnum' + (i === PAGE ? ' on' : '') + '" onclick="goPage(' + i + ')">' + i + '</button>';
+    pg += '</div>';
+    html += pg;
+  }
   document.getElementById('main').innerHTML = html;
 }
+
+function goPage(n){ PAGE = n; render(); window.scrollTo(0, 0); }
 
 function showItem(id){
   window.scrollTo(0, 0); /* open the detail at the top so the photo carousel is first */
